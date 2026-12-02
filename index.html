@@ -1,0 +1,1437 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/png" href="assets/Bombshell_Favicon_64.png" />
+    <title>Bombshell Hours Beauty Bar</title>
+    <meta name="description" content="Bombshell Hours Beauty Bar in downtown Henderson, NC. Nails, skin, wax, lashes and makeup in one visit. Rated 4.8 stars across 56 reviews." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --ivory: #faf4e9;
+        --ivory-mat: #fffdf7;
+        --espresso: #442110;
+        --espresso-soft: #5a3420;
+        --espresso-deep: #2a150a;
+        --gold: #b08d4f;
+        --ivory-soft: rgba(250, 244, 233, 0.74);
+        --ivory-faint: rgba(250, 244, 233, 0.45);
+        --ivory-line: rgba(250, 244, 233, 0.24);
+        --esp-soft: rgba(68, 33, 16, 0.78);
+        --esp-line: rgba(68, 33, 16, 0.22);
+        --shadow: 0 18px 44px rgba(42, 21, 10, 0.18);
+        --warm: sepia(0.08) saturate(1.02) contrast(1.03) brightness(1.01);
+        color-scheme: light;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--ivory);
+        color: var(--espresso);
+        font-family: "Jost", "Avenir Next", "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        text-align: center;
+        padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px));
+      }
+      img { max-width: 100%; display: block; }
+      a { color: inherit; }
+      h1, h2, h3, .serif { font-family: "Cormorant Garamond", Georgia, serif; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      main { position: relative; z-index: 1; }
+      .ph { filter: var(--warm); }
+
+      /* ---------- Reveal motion: fades up once, JS gated ---------- */
+      html.js .rv { opacity: 0; transform: translateY(12px); transition: opacity 0.5s ease, transform 0.5s ease; }
+      html.js .rv.in { opacity: 1; transform: none; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        html.js .rv { opacity: 1; transform: none; transition: none; }
+      }
+
+      /* ---------- Sticky nav: ivory, two rows on phones ---------- */
+      .topnav {
+        position: sticky;
+        top: 0;
+        z-index: 60;
+        background: var(--ivory);
+        border-bottom: 1px solid var(--esp-line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.5rem 1.25rem;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        text-decoration: none;
+        color: var(--espresso);
+        white-space: nowrap;
+      }
+      .brand img { height: 34px; width: auto; }
+      .brand span {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 600;
+        font-size: 1.45rem;
+        letter-spacing: 0.01em;
+      }
+      .navlinks { display: flex; align-items: center; gap: 0.15rem; }
+      .navlinks a {
+        color: var(--espresso);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        padding: 0.55rem 0.55rem;
+        white-space: nowrap;
+      }
+      .navlinks a:hover, .navlinks a:focus-visible { color: var(--espresso-soft); text-decoration: underline; text-underline-offset: 4px; }
+      @media (max-width: 820px) {
+        .topnav { flex-direction: column; justify-content: center; gap: 0.15rem; padding: 0.55rem 1rem 0.55rem; }
+        .brand { justify-content: center; }
+        .brand span { font-size: 1.35rem; }
+        .navlinks {
+          display: grid;
+          grid-template-columns: repeat(3, auto);
+          justify-content: center;
+          align-items: center;
+          column-gap: 1rem;
+          row-gap: 0.1rem;
+          width: 100%;
+          max-width: 100%;
+        }
+        .navlinks a { font-size: 13px; letter-spacing: 0.09em; padding: 0.45rem 0.2rem; text-align: center; justify-self: center; }
+        section { scroll-margin-top: 9.5rem; }
+      }
+      /* Story words break out of the phone side padding so PATIENCE at
+         16vw sits whole inside the side tabs, never cropped. */
+      @media (max-width: 560px) {
+        .scene { margin-left: -1.6rem; margin-right: -1.6rem; }
+      }
+
+      /* ---------- Side tabs: espresso pill, gold hairline ---------- */
+      .sidetab {
+        position: fixed;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 55;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.9rem 0.42rem;
+        background: var(--espresso);
+        border: 1px solid var(--gold);
+        color: var(--ivory);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.8rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .sidetab span { writing-mode: vertical-rl; }
+      .sidetab .arrow { font-size: 1rem; line-height: 1; writing-mode: horizontal-tb; }
+      .sidetab.left { left: 0; border-left: none; border-radius: 0 14px 14px 0; }
+      .sidetab.right { right: 0; border-right: none; border-radius: 14px 0 0 14px; }
+      .sidetab:hover, .sidetab:focus-visible { background: var(--espresso-soft); }
+      @media (max-width: 560px) {
+        .sidetab { padding: 0.7rem 0.22rem; font-size: 0.66rem; letter-spacing: 0.1em; }
+      }
+
+      /* ---------- Sticky bottom book bar ---------- */
+      .bookbar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 65;
+        display: block;
+        background: var(--espresso);
+        border-top: 1px solid var(--ivory-line);
+        color: var(--ivory);
+        text-decoration: none;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-size: 1rem;
+        padding: 0.95rem 1rem calc(0.95rem + env(safe-area-inset-bottom));
+      }
+      .bookbar b { color: var(--gold); font-weight: 600; }
+      .bookbar:hover, .bookbar:focus-visible { background: var(--espresso-soft); }
+
+      /* ---------- Layout and type ---------- */
+      .wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.25rem; }
+      .col { max-width: 680px; margin: 0 auto; padding: 0 1.25rem; }
+      @media (max-width: 560px) {
+        .wrap, .col { padding-left: 3rem; padding-right: 3rem; }
+      }
+      section { padding: 4.4rem 0 1.2rem; scroll-margin-top: 4.4rem; position: relative; }
+      .eyebrow {
+        text-transform: uppercase;
+        letter-spacing: 0.3em;
+        font-size: 0.78rem;
+        font-weight: 500;
+        margin: 0 0 0.9rem;
+      }
+      .act-title {
+        font-size: clamp(2.9rem, 9.5vw, 5.4rem);
+        line-height: 1.02;
+        margin: 0 0 1rem;
+        font-weight: 500;
+      }
+      .act-title em { font-style: italic; }
+      .lede { max-width: 620px; margin: 0 auto 1.8rem; font-size: 1.12rem; }
+      .micro { font-size: 0.92rem; margin: 0; }
+
+      /* Grounds */
+      .ground-espresso { background: var(--espresso); color: var(--ivory); overflow: hidden; position: relative; }
+      .ground-espresso .eyebrow { color: var(--ivory-faint); }
+      .ground-espresso .lede, .ground-espresso .micro { color: var(--ivory-soft); }
+      .ground-ivory .eyebrow { color: var(--espresso-soft); }
+      .ground-ivory .lede, .ground-ivory .micro { color: var(--esp-soft); }
+      .watermark {
+        position: absolute;
+        top: -4rem;
+        right: -32vw;
+        width: 130vw;
+        max-width: none;
+        opacity: 0.07;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .ground-espresso .wrap, .ground-espresso .col { position: relative; z-index: 1; }
+
+      /* Ribbon swash divider */
+      .ribbon { display: flex; justify-content: center; margin: 0 auto 2.2rem; }
+      .ribbon svg { width: 180px; height: 24px; display: block; }
+      .ribbon path { fill: none; stroke-width: 2; stroke-linecap: round; }
+      .ribbon.on-ivory path { stroke: var(--espresso-soft); opacity: 0.75; }
+      .ribbon.on-espresso path { stroke: var(--ivory); opacity: 0.55; }
+      .ribbon.gold path { stroke: var(--gold); opacity: 1; }
+      html.js .ribbon path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+      html.js .ribbon.drawn path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.9s ease; }
+      @media (prefers-reduced-motion: reduce) {
+        html.js .ribbon path { stroke-dashoffset: 0; }
+        html.js .ribbon.drawn path { transition: none; }
+      }
+
+      /* ---------- Buttons ---------- */
+      .cta-row { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; margin: 1.6rem 0 0.4rem; }
+      .btn {
+        display: inline-block;
+        background: var(--espresso);
+        color: var(--ivory);
+        text-decoration: none;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-size: 0.98rem;
+        padding: 1rem 2.6rem;
+        border-radius: 999px;
+        border: 1px solid var(--espresso);
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .btn:hover, .btn:focus-visible { background: var(--espresso-soft); }
+      .btn.on-espresso { background: var(--ivory); color: var(--espresso); border-color: var(--ivory); }
+      .btn.on-espresso:hover, .btn.on-espresso:focus-visible { background: #fff; }
+      .btn.outline { background: transparent; color: var(--espresso); border: 1px solid var(--espresso); }
+      .btn.outline:hover, .btn.outline:focus-visible { background: var(--espresso); color: var(--ivory); }
+      .btn.outline-ivory { background: transparent; color: var(--ivory); border: 1px solid var(--ivory); }
+      .btn.outline-ivory:hover, .btn.outline-ivory:focus-visible { background: var(--ivory); color: var(--espresso); }
+      .btn.small { padding: 0.78rem 1.9rem; font-size: 0.9rem; }
+      .btn-row { display: flex; gap: 0.7rem; justify-content: center; flex-wrap: wrap; }
+
+      /* Books open chip */
+      .bookchip {
+        display: inline-block;
+        border: 1px solid var(--espresso);
+        color: var(--espresso);
+        border-radius: 999px;
+        padding: 0.5rem 1.25rem;
+        font-size: 0.95rem;
+        font-weight: 500;
+        background: transparent;
+      }
+      .bookchip.on-espresso { border-color: var(--ivory); color: var(--ivory); }
+
+      /* ---------- Prelude ---------- */
+      .prelude { padding: 2.2rem 0 3.2rem; }
+      .lockup-mono { height: min(52vh, 78vw); width: auto; margin: 0 auto; }
+      .wordmark {
+        font-family: "Jost", sans-serif;
+        font-weight: 600;
+        font-size: clamp(1.7rem, 6.4vw, 2.7rem);
+        letter-spacing: 0.34em;
+        text-indent: 0.34em;
+        margin: 1.1rem 0 0;
+        color: var(--espresso);
+      }
+      .subline {
+        font-size: clamp(0.82rem, 2.6vw, 1rem);
+        font-weight: 500;
+        letter-spacing: 0.58em;
+        text-indent: 0.58em;
+        margin: 0.45rem 0 0;
+        color: var(--espresso-soft);
+        text-transform: uppercase;
+      }
+      .prelude .eyebrow { margin-top: 2rem; }
+      .prelude h1 {
+        font-size: clamp(3.1rem, 11.5vw, 6.8rem);
+        line-height: 1;
+        margin: 0 0 1rem;
+        font-weight: 500;
+      }
+      .prelude h1 em { font-style: italic; }
+      .prelude .sub { max-width: 600px; margin: 0 auto; font-size: clamp(1.08rem, 3vw, 1.3rem); color: var(--esp-soft); text-wrap: balance; }
+      .prelude .btn-row { margin-top: 1.6rem; }
+      .prelude .micro { margin-top: 0.7rem; color: var(--esp-soft); }
+      .stats {
+        display: flex;
+        justify-content: center;
+        gap: clamp(1.4rem, 6vw, 3.4rem);
+        max-width: 760px;
+        margin: 2.4rem auto 0;
+        padding: 1.3rem 0.5rem;
+        border-top: 1px solid var(--esp-line);
+        border-bottom: 1px solid var(--esp-line);
+      }
+      .stat b {
+        display: block;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 600;
+        font-size: clamp(1.9rem, 6vw, 2.7rem);
+        line-height: 1;
+      }
+      .stat small {
+        display: block;
+        margin-top: 0.4rem;
+        font-size: 0.74rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--espresso-soft);
+      }
+      @media (max-width: 759px) { .stat.est { display: none; } }
+
+      /* Highlight bubbles */
+      .bubbles { display: flex; gap: clamp(0.7rem, 3.5vw, 1.4rem); justify-content: center; flex-wrap: wrap; margin-top: 2.4rem; }
+      .bubble-wrap { position: relative; width: 92px; text-align: center; }
+      .bubble {
+        width: 76px;
+        height: 76px;
+        margin: 0 auto;
+        border-radius: 50%;
+        border: 1.5px solid var(--espresso);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--espresso);
+        text-decoration: none;
+        background: var(--ivory);
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.7rem;
+        font-weight: 500;
+      }
+      .bubble:hover, .bubble:focus-visible { background: var(--espresso); color: var(--ivory); }
+      .bubble-label {
+        display: block;
+        margin-top: 0.55rem;
+        font-size: 0.64rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        line-height: 1.45;
+        color: var(--espresso);
+      }
+      .bubble-wrap.events { width: 100px; }
+      .bubble.events {
+        width: 84px;
+        height: 84px;
+        box-shadow: 0 0 0 3px var(--ivory), 0 0 0 5px var(--espresso);
+      }
+      .bubble.events img { height: 46px; width: auto; }
+      .bubble.events:hover, .bubble.events:focus-visible { background: var(--ivory); }
+      .bubble-chip {
+        position: absolute;
+        top: 72px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--espresso);
+        color: var(--ivory);
+        border-radius: 999px;
+        padding: 0.14rem 0.6rem;
+        font-size: 0.62rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        white-space: nowrap;
+      }
+      .bubble-wrap.events .bubble-label { margin-top: 1.05rem; }
+      .prelude .chip-row { margin-top: 2rem; }
+
+      /* ---------- Photo plates ---------- */
+      .plate { padding: 10px; max-width: 620px; margin: 0 auto; }
+      .plate.on-ivory { background: var(--ivory-mat); box-shadow: var(--shadow); }
+      .plate.on-espresso { background: var(--espresso-deep); }
+      .plate.on-espresso img { border: 1px solid var(--gold); }
+      .plate a { display: block; }
+      .plate img { width: 100%; object-fit: cover; }
+      .plate.wide img { aspect-ratio: 2 / 1; }
+      .plate.room img { aspect-ratio: 4 / 5; }
+
+      /* ---------- Act I: Events ---------- */
+      .poster {
+        max-width: 680px;
+        margin: 2.4rem auto 0;
+        background: var(--ivory);
+        color: var(--espresso);
+        padding: 2.4rem 1.6rem 2.2rem;
+        box-shadow: var(--shadow);
+      }
+      .poster .dec5 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 600;
+        font-size: clamp(3.6rem, 14vw, 6.5rem);
+        line-height: 1;
+        margin: 0;
+        color: var(--espresso);
+      }
+      .poster .dec5 b { color: var(--gold); font-weight: 600; }
+      .poster h3 { font-size: clamp(1.8rem, 5.5vw, 2.5rem); font-weight: 500; margin: 0.6rem 0 0.5rem; }
+      .poster p { color: var(--esp-soft); max-width: 540px; margin: 0 auto 0.7rem; }
+      .poster p strong { color: var(--espresso); }
+      .countdown {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(1.3rem, 4.5vw, 1.7rem);
+        font-weight: 500;
+        color: var(--espresso);
+        margin: 0.7rem 0 0.2rem;
+        min-height: 1.4em;
+      }
+      .board { max-width: 760px; margin: 2.6rem auto 0; }
+      .board-cat-head { max-width: 620px; margin: 0 auto 0.4rem; }
+      .board-cat-head h3 {
+        font-size: clamp(2rem, 6.5vw, 2.9rem);
+        font-weight: 500;
+        line-height: 1.08;
+        margin: 0 0 0.5rem;
+      }
+      .board-cat-head h3 em { font-style: italic; }
+      .board-cat-head p { margin: 0 auto; color: var(--ivory-soft); max-width: 520px; }
+      .board-row { border-top: 1px solid var(--ivory-line); padding: 1.6rem 0.2rem 1.5rem; }
+      .board-row:last-child { border-bottom: 1px solid var(--ivory-line); }
+      .board-row h3 { margin: 0 0 0.3rem; font-size: 1.75rem; font-weight: 500; }
+      .board-row .outcome { margin: 0 auto 0.5rem; color: var(--ivory-soft); max-width: 540px; }
+      .board-row .price {
+        display: block;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.6rem;
+        font-weight: 600;
+        margin-bottom: 0.7rem;
+      }
+      .board-note {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-style: italic;
+        font-size: 1.25rem;
+        line-height: 1.45;
+        color: var(--ivory);
+        max-width: 600px;
+        margin: 1.6rem auto 0;
+      }
+      .bridge { margin: 2.6rem auto 0; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.35rem; color: var(--ivory-soft); }
+
+      /* ---------- Act II: The Work ---------- */
+      .feed {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px;
+        max-width: 1020px;
+        margin: 2.2rem auto 0;
+      }
+      .tile { margin: 0; position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: var(--ivory-mat); }
+      .tile > a { display: block; width: 100%; height: 100%; }
+      .tile img { width: 100%; height: 100%; object-fit: cover; }
+      .tile .pchip {
+        position: absolute;
+        left: 0.5rem;
+        bottom: 0.5rem;
+        background: var(--ivory);
+        color: var(--espresso);
+        border-radius: 999px;
+        font-size: clamp(0.62rem, 2.5vw, 0.8rem);
+        font-weight: 500;
+        padding: 0.32rem 0.7rem;
+        pointer-events: none;
+        line-height: 1.3;
+        text-align: left;
+      }
+      .tile .panel {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        padding: 0.9rem;
+        box-shadow: inset 0 0 0 1px var(--esp-line);
+        text-decoration: none;
+        color: var(--espresso);
+        text-align: center;
+      }
+      .tile .panel .big {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(1.2rem, 4.8vw, 1.9rem);
+        font-weight: 500;
+        line-height: 1.2;
+      }
+      .tile .panel p { margin: 0; color: var(--espresso-soft); font-size: clamp(0.74rem, 2.8vw, 0.92rem); }
+
+      /* Before and after: diptych resting state, drag wipe enhancement */
+      .transform { max-width: 920px; margin: 3.4rem auto 0; }
+      .transform h3 { font-size: clamp(2rem, 6.5vw, 3.1rem); font-weight: 500; margin: 0 0 1.3rem; }
+      .ba { max-width: 720px; margin: 0 auto; }
+      .ba-plates { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (max-width: 560px) { .ba-plates { grid-template-columns: 1fr; } }
+      .ba-plate { position: relative; padding: 10px; background: var(--ivory-mat); box-shadow: var(--shadow); }
+      .ba-plate img { width: 100%; aspect-ratio: 7 / 6; object-fit: cover; object-position: center; }
+      .ba-label {
+        position: absolute;
+        top: 1.1rem;
+        left: 1.1rem;
+        background: var(--ivory);
+        color: var(--espresso);
+        border: 1px solid var(--espresso);
+        border-radius: 999px;
+        padding: 0.3rem 0.85rem;
+        font-weight: 500;
+        font-size: 0.84rem;
+        letter-spacing: 0.05em;
+        pointer-events: none;
+      }
+      .ba.wiping .ba-plates { display: block; position: relative; aspect-ratio: 7 / 6; }
+      .ba.wiping .ba-plate { position: absolute; inset: 0; }
+      .ba.wiping .ba-plate.before { clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0); z-index: 2; }
+      .ba.wiping .ba-plate.after .ba-label { left: auto; right: 1.1rem; }
+      .ba-divider, .ba-handle { display: none; }
+      .ba.wiping .ba-divider {
+        display: block;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--pos, 50%);
+        width: 2px;
+        margin-left: -1px;
+        background: var(--ivory);
+        box-shadow: 0 0 0 1px rgba(68, 33, 16, 0.35);
+        z-index: 3;
+        pointer-events: none;
+      }
+      .ba.wiping .ba-handle {
+        display: flex;
+        position: absolute;
+        top: 50%;
+        left: var(--pos, 50%);
+        transform: translate(-50%, -50%);
+        width: 2.9rem;
+        height: 2.9rem;
+        border-radius: 50%;
+        background: var(--espresso);
+        border: 2px solid var(--ivory);
+        color: var(--ivory);
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        letter-spacing: 0.06em;
+        z-index: 3;
+        pointer-events: none;
+      }
+      .ba-tools { display: none; margin-top: 1.1rem; align-items: center; justify-content: center; gap: 0.8rem; }
+      html.js .ba-tools { display: flex; }
+      .ba-tools label { font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--espresso-soft); }
+      .ba-tools input[type="range"] { width: min(320px, 55vw); accent-color: var(--espresso); min-height: 2.25rem; }
+      .transform .cap { color: var(--esp-soft); margin: 1.1rem 0 0.9rem; font-size: 1.05rem; }
+      @media (prefers-reduced-motion: reduce) { .ba-plate, .tile { transition: none; } }
+
+      /* ---------- Act III: The Full Visit ---------- */
+      .menu-card {
+        max-width: 680px;
+        margin: 2rem auto 0;
+        background: var(--ivory);
+        color: var(--espresso);
+        padding: 2.2rem 1.7rem 2rem;
+        box-shadow: var(--shadow);
+        text-align: left;
+      }
+      .menu-line {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1.2rem;
+        padding: 0.95rem 0;
+        border-bottom: 1px solid var(--esp-line);
+      }
+      .menu-line .what { font-weight: 500; font-size: 1.05rem; }
+      .menu-line .what small { display: block; font-weight: 400; font-size: 0.92rem; color: var(--espresso-soft); margin-top: 0.1rem; }
+      .menu-line b { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 1.45rem; white-space: nowrap; }
+      .menu-line .priced-note { font-family: "Jost", sans-serif; font-weight: 500; font-size: 0.95rem; }
+      .menu-total {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1.2rem;
+        padding: 1.15rem 0 0.2rem;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.55rem;
+        font-weight: 600;
+      }
+      .menu-card .ribbon { margin: 0.9rem auto 0; }
+      .promise { max-width: 640px; margin: 2.8rem auto 0; }
+      .promise .big {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-style: italic;
+        font-size: clamp(1.45rem, 5vw, 2rem);
+        line-height: 1.35;
+        margin: 0;
+      }
+      .promise .sig {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-style: italic;
+        font-size: 1.4rem;
+        margin: 0.8rem 0 0;
+        color: var(--ivory-soft);
+      }
+      .singles { max-width: 680px; margin: 2.6rem auto 0; }
+      .singles h3 { font-size: 1.7rem; font-weight: 500; margin: 0 0 0.4rem; }
+      .singles .menu-line { border-bottom: 1px solid var(--ivory-line); }
+      .singles .menu-line .what small { color: var(--ivory-soft); }
+
+      /* ---------- Act IV: The Story ---------- */
+      .scene { min-height: 112vh; display: flex; flex-direction: column; align-items: center; padding-top: 5vh; }
+      .scene .word {
+        position: sticky;
+        top: 24vh;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-weight: 600;
+        font-size: min(16vw, 9rem);
+        line-height: 0.95;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        text-align: center;
+        max-width: 100%;
+      }
+      .scene .beat { max-width: 620px; margin: 32vh auto 0; font-size: 1.12rem; color: var(--esp-soft); padding: 0 0.5rem; }
+      .scene .beat p { margin: 0 0 1rem; }
+      .scene .beat .lead-line { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.45rem; color: var(--espresso); }
+      .scene .beat blockquote {
+        margin: 1.4rem 0 0.5rem;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-style: italic;
+        font-size: 1.35rem;
+        line-height: 1.45;
+        color: var(--espresso);
+      }
+      .scene .beat .who { font-size: 0.88rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--espresso-soft); margin: 0; }
+      .pullquote {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-style: italic;
+        font-weight: 500;
+        font-size: clamp(2rem, 7.5vw, 3.4rem);
+        line-height: 1.15;
+        margin: 2.6rem auto 2.2rem;
+        max-width: 700px;
+      }
+      .signature {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-style: italic;
+        font-size: clamp(1.5rem, 5vw, 2.1rem);
+        margin: 2.4rem auto 0.4rem;
+        max-width: 700px;
+      }
+      .signature-who { font-size: 0.92rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--espresso-soft); margin: 0; }
+
+      /* ---------- Act V: Reviews, FAQ, Visit ---------- */
+      .review-list { max-width: 680px; margin: 0 auto; }
+      .review { padding: 1.7rem 0.2rem; border-top: 1px solid var(--ivory-line); }
+      .review:last-child { border-bottom: 1px solid var(--ivory-line); }
+      .review blockquote {
+        margin: 0 0 0.7rem;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(1.3rem, 4.6vw, 1.55rem);
+        line-height: 1.4;
+      }
+      .review .who { font-size: 0.88rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ivory-soft); margin: 0; }
+      .faq { max-width: 680px; margin: 0 auto; text-align: left; }
+      .faq details { border-bottom: 1px solid var(--ivory-line); }
+      .faq details:first-of-type { border-top: 1px solid var(--ivory-line); }
+      .faq summary {
+        cursor: pointer;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.3rem;
+        font-weight: 500;
+        padding: 0.95rem 0;
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        text-align: left;
+      }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary::after { content: "+"; font-size: 1.3rem; line-height: 1; color: var(--ivory-soft); }
+      .faq details[open ] summary::after { content: "–"; }
+      .faq details p { margin: 0 0 1.1rem; color: var(--ivory-soft); text-align: left; }
+      .faq details a { color: var(--ivory); }
+
+      .finale { padding: 4.6rem 0 3.2rem; }
+      .finale-mono { height: 118px; width: auto; margin: 0 auto; }
+      .finale .wordmark { color: var(--ivory); }
+      .finale .subline { color: var(--ivory-soft); }
+      .closing {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-style: italic;
+        font-weight: 500;
+        font-size: clamp(2.1rem, 7.5vw, 3.6rem);
+        line-height: 1.15;
+        margin: 2.2rem auto 0.6rem;
+        max-width: 720px;
+      }
+      .visit-facts { color: var(--ivory-soft); font-size: 1rem; max-width: 620px; margin: 1.9rem auto 0; line-height: 2; }
+      .visit-facts a { color: var(--ivory); }
+
+      /* ---------- Full screen viewer: espresso ground ---------- */
+      .lightbox {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        background: var(--espresso-deep);
+        color: var(--ivory);
+        padding: 0.7rem 0.6rem 1rem;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      .lightbox:target { display: flex; }
+      .lb-top {
+        width: 100%;
+        max-width: 1060px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.2rem 0.2rem 0;
+      }
+      .lb-id { display: flex; align-items: center; gap: 0.6rem; text-align: left; }
+      .lb-id img { height: 30px; width: auto; }
+      .lb-id .handle2 { display: block; font-weight: 600; font-size: 0.95rem; line-height: 1.25; }
+      .lb-id .loc { display: block; color: var(--ivory-soft); font-size: 0.85rem; line-height: 1.25; }
+      .lb-close {
+        flex: none;
+        width: 2.9rem;
+        height: 2.9rem;
+        border-radius: 999px;
+        border: 1px solid var(--ivory-faint);
+        background: transparent;
+        color: var(--ivory);
+        text-decoration: none;
+        font-size: 1.35rem;
+        line-height: 2.9rem;
+        text-align: center;
+      }
+      .lightbox > img {
+        max-width: 100%;
+        max-height: calc(100vh - 13rem);
+        object-fit: contain;
+        box-shadow: var(--shadow);
+      }
+      .lb-bottom {
+        width: 100%;
+        max-width: 1060px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0 0.2rem;
+      }
+      .lightbox .cap {
+        color: var(--ivory);
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 1.2rem;
+        margin: 0;
+        text-align: left;
+      }
+      .lb-book {
+        flex: none;
+        color: var(--espresso);
+        background: var(--ivory);
+        text-decoration: none;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-size: 0.88rem;
+        padding: 0.8rem 1.7rem;
+        border-radius: 999px;
+      }
+      .lb-book:hover, .lb-book:focus-visible, .lb-close:hover, .lb-close:focus-visible { filter: brightness(1.12); }
+      .dots { display: flex; gap: 0.45rem; }
+      .dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--ivory-faint); }
+      .dots span.on { background: var(--ivory); }
+      .lb-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 3rem;
+        height: 4.6rem;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.35);
+        border: 1px solid var(--ivory-faint);
+        color: var(--ivory);
+        text-decoration: none;
+        font-size: 1.9rem;
+        line-height: 4.6rem;
+        text-align: center;
+        z-index: 2;
+      }
+      .lb-nav.prev { left: 0.5rem; }
+      .lb-nav.next { right: 0.5rem; }
+      .lb-nav:hover, .lb-nav:focus-visible { background: rgba(0, 0, 0, 0.55); }
+    </style>
+  </head>
+  <body id="top">
+
+    <nav class="topnav" aria-label="Main">
+      <a class="brand" href="#top"><img src="assets/Bombshell_Monogram_Espresso.png" alt="" width="355" height="347" /><span>Bombshell Hours</span></a>
+      <div class="navlinks">
+        <a href="#events">Bombshell Events</a>
+        <a href="#work">The Work</a>
+        <a href="#story">Story</a>
+        <a href="#offer">The Full Visit</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#visit">Visit</a>
+      </div>
+    </nav>
+
+    <a class="sidetab left" href="#offer"><span>Book Now</span><span class="arrow" aria-hidden="true">↓</span></a>
+    <a class="sidetab right" href="#top"><span class="arrow" aria-hidden="true">↑</span><span>Back To Top</span></a>
+
+    <a class="bookbar" href="https://bombshellhours.as.me">Book Now · <b>$25 holds your spot</b></a>
+
+    <main>
+      <!-- PRELUDE: ivory. The monogram monumental, then the Hook. -->
+      <header class="prelude ground-ivory">
+        <div class="wrap">
+          <img class="lockup-mono" src="assets/Bombshell_Monogram_Espresso.png" alt="Bombshell B monogram with ribbon swash" width="355" height="347" />
+          <p class="wordmark">BOMBSHELL</p>
+          <p class="subline">BEAUTY BAR</p>
+          <p class="eyebrow">Downtown Henderson · Est. 2021</p>
+          <h1>Walk Out<br />a <em>Bombshell.</em></h1>
+          <p class="sub">Nails, skin, wax, lashes and makeup. One chair, one visit, finished properly.</p>
+          <div class="btn-row">
+            <a class="btn" href="https://bombshellhours.as.me">Book Now</a>
+            <a class="btn outline" href="https://www.instagram.com/bombshell_hoursllc/">Follow</a>
+          </div>
+          <p class="micro">A $25 deposit holds your chair.</p>
+          <div class="stats" role="list" aria-label="Bombshell Hours Beauty Bar by the numbers">
+            <div class="stat" role="listitem"><b>3,643</b><small>Followers</small></div>
+            <div class="stat" role="listitem"><b>4.8</b><small>Stars</small></div>
+            <div class="stat" role="listitem"><b>56</b><small>Reviews</small></div>
+            <div class="stat est" role="listitem"><b>2021</b><small>Est.</small></div>
+          </div>
+          <div class="bubbles" aria-label="Jump to a section">
+            <div class="bubble-wrap events" id="bubble-events">
+              <a class="bubble events" href="#events" aria-label="Bombshell Events"><img src="assets/Bombshell_Monogram_Espresso.png" alt="" width="355" height="347" /></a>
+              <span class="bubble-chip" id="bubble-chip">DEC 5</span>
+              <span class="bubble-label">Bombshell<br />Events</span>
+            </div>
+            <div class="bubble-wrap">
+              <a class="bubble" href="#work" aria-label="Nails">N</a>
+              <span class="bubble-label">Nails</span>
+            </div>
+            <div class="bubble-wrap">
+              <a class="bubble" href="#work" aria-label="Brows">B</a>
+              <span class="bubble-label">Brows</span>
+            </div>
+            <div class="bubble-wrap">
+              <a class="bubble" href="#work" aria-label="Skin">S</a>
+              <span class="bubble-label">Skin</span>
+            </div>
+          </div>
+          <p class="chip-row"><span class="bookchip" data-after="Now booking. A $25 deposit holds your chair.">Now booking December. A $25 deposit holds your chair.</span></p>
+        </div>
+      </header>
+
+      <!-- ACT I: BOMBSHELL EVENTS, espresso -->
+      <section id="events" class="ground-espresso">
+        <img class="watermark" src="assets/Bombshell_Monogram_White.png" alt="" aria-hidden="true" width="355" height="347" />
+        <div class="wrap">
+          <div class="ribbon on-espresso" data-ribbon aria-hidden="true"><svg viewBox="0 0 200 24" preserveAspectRatio="none"><path pathLength="1" d="M2,15 C45,4 80,22 112,11 C142,1 172,9 198,6" /></svg></div>
+          <p class="eyebrow">Bombshell Events</p>
+          <h2 class="act-title">More Than<br />a <em>Chair.</em></h2>
+          <p class="lede">Bring your girls. Leave Bombshell.</p>
+          <figure class="plate wide on-espresso" style="margin:0 auto;">
+            <a href="#view-chairs"><img class="ph" src="assets/salon-chairs.jpg" alt="Two pink vanity chairs inside Bombshell Hours Beauty Bar" width="1179" height="560" loading="lazy" /></a>
+          </figure>
+
+          <div class="poster" id="poster-live">
+            <p class="dec5">DEC <b>5</b></p>
+            <h3>3rd Annual Sip &amp; Shop</h3>
+            <p><strong>Sat Dec 5, 2:30 to 4 PM.</strong> The parade is outside, the mimosas are inside. Holiday shopping, local vendors, and the whole beauty bar dressed up for it.</p>
+            <p><strong>Vendors wanted.</strong> If you sell something Henderson would love, call and claim your spot.</p>
+            <p class="countdown" id="countdown">Saturday, December 5 · 2:30 to 4 PM</p>
+            <div class="cta-row" style="margin-top:0.8rem;">
+              <a class="btn small" href="tel:+12528201878">Call (252) 820-1878</a>
+            </div>
+          </div>
+          <div class="poster" id="poster-after" hidden>
+            <h3 style="margin-top:0;">The Room Is Yours</h3>
+            <p>The Sip &amp; Shop has wrapped, but the room still books. <strong>Private parties run $150 for up to 4 hours</strong>, and Kemira&rsquo;s nail class runs 3 hours for $600.</p>
+            <div class="cta-row" style="margin-top:0.8rem;">
+              <a class="btn small" href="tel:+12528201878">Call (252) 820-1878</a>
+            </div>
+          </div>
+
+          <div class="board">
+            <div class="board-cat-head rv">
+              <p class="eyebrow">Bombshell Events</p>
+              <h3>The Room Is <em>Yours</em></h3>
+              <p>Room bookings, classes and stations. Their own category at the bar, apart from the regular service chair.</p>
+            </div>
+            <div class="board-row">
+              <h3>Private Parties</h3>
+              <p class="outcome">Bridal parties, spa parties, birthdays, pop ups. The whole bar, your people, up to 4 hours.</p>
+              <span class="price">$150</span>
+              <a class="btn outline-ivory small" href="tel:+12528201878">Call to Book Your Party</a>
+            </div>
+            <div class="board-row">
+              <h3>Nail Class</h3>
+              <p class="outcome">Three hours. Her chair, her playbook. Learn the craft from a licensed manicurist who does it every day.</p>
+              <span class="price">$600</span>
+              <a class="btn outline-ivory small" href="tel:+12528201878">Call to Save Your Seat</a>
+            </div>
+            <div class="board-row">
+              <h3>Booth Rentals</h3>
+              <p class="outcome">Nail and hair stations for beauty pros, weekly or daily. Build your book inside a bar women already love.</p>
+              <span class="price">Call for rates</span>
+              <a class="btn outline-ivory small" href="tel:+12528201878">Call for Rates</a>
+            </div>
+            <p class="board-note rv">Hair lives in this house too, through the stylists who rent chairs at Bombshell. Kemira&rsquo;s chair is the finish work: nails, skin, wax, lashes and makeup.</p>
+          </div>
+          <div class="board">
+            <div class="board-row">
+              <h3>After Hours</h3>
+              <p class="outcome">Your day ran long. Your nails do not have to wait. Appointments after 7 PM.</p>
+              <span class="price">+$40</span>
+              <a class="btn on-espresso small" href="https://bombshellhours.as.me">Book After Hours</a>
+            </div>
+            <div class="board-row">
+              <h3>Bombshell Brat Beauty</h3>
+              <p class="outcome">Her own line, the house line, restocking for the holidays. Lip liner in Nude Attitude and more, in the salon.</p>
+              <span class="price">In salon now</span>
+              <a class="btn outline-ivory small" href="tel:+12528201878">Call to Shop</a>
+            </div>
+          </div>
+          <p class="bridge">Here for your own chair? The work speaks next.</p>
+        </div>
+      </section>
+
+      <!-- ACT II: THE WORK, ivory -->
+      <section id="work" class="ground-ivory">
+        <div class="wrap">
+          <div class="ribbon on-ivory" data-ribbon aria-hidden="true"><svg viewBox="0 0 200 24" preserveAspectRatio="none"><path pathLength="1" d="M2,15 C45,4 80,22 112,11 C142,1 172,9 198,6" /></svg></div>
+          <p class="eyebrow">The Work</p>
+          <h2 class="act-title">Walk Out<br />Like <em>This.</em></h2>
+
+          <div class="feed">
+            <figure class="tile">
+              <a href="#view-pink">
+                <img class="ph" src="assets/pink-nails.jpg" alt="Pink freestyle acrylic set with rhinestones and animal print tips" width="1179" height="1568" loading="lazy" />
+                <span class="pchip">Designed set · from $65</span>
+              </a>
+            </figure>
+            <figure class="tile">
+              <a href="#view-french">
+                <img class="ph" src="assets/french-tips.jpg" alt="French tip full set with aqua tips" width="720" height="960" loading="lazy" />
+                <span class="pchip">French Tip Fullset · $65</span>
+              </a>
+            </figure>
+            <figure class="tile">
+              <a href="#view-dainty">
+                <img class="ph" src="assets/dainty-nails.jpg" alt="French set with yellow polka dot design" width="1200" height="1200" loading="lazy" />
+                <span class="pchip">French set with design · from $65</span>
+              </a>
+            </figure>
+            <figure class="tile">
+              <a href="#view-derma">
+                <img class="ph" src="assets/dermaplaning.jpg" alt="Dermaplaning treatment close up showing the new skin boundary" width="1572" height="2096" loading="lazy" />
+                <span class="pchip">Dermaplaning · Book</span>
+              </a>
+            </figure>
+            <figure class="tile">
+              <a href="#view-brows">
+                <img class="ph" src="assets/brows.jpg" alt="Brow wax and tint result, client reclined with shaped brows and lashes" width="1100" height="1381" loading="lazy" />
+                <span class="pchip">Brow wax and tint · Book</span>
+              </a>
+            </figure>
+            <figure class="tile">
+              <a href="#view-brows2">
+                <img class="ph" src="assets/brows2.jpg" alt="Second brow wax and tint result at Bombshell Hours" width="1200" height="1600" loading="lazy" />
+                <span class="pchip">Brow wax and tint · Book</span>
+              </a>
+            </figure>
+            <figure class="tile">
+              <a class="panel" href="https://bombshellhours.as.me" style="width:100%; height:100%;">
+                <span class="big">Your set here.<br />Book the chair.</span>
+                <p data-after="New dates are open">December dates are open</p>
+              </a>
+            </figure>
+            <figure class="tile">
+              <div class="panel" style="width:100%; height:100%;">
+                <span class="big">4.8 stars.<br />56 reviews.</span>
+                <p>Henderson&rsquo;s one stop beauty bar</p>
+              </div>
+            </figure>
+          </div>
+
+          <div class="transform">
+            <h3>Before. After. <em>One appointment.</em></h3>
+            <div class="ba" id="baBox">
+              <div class="ba-plates">
+                <div class="ba-plate before">
+                  <img class="ph" src="assets/brow-transform-1.jpg" alt="Brows before wax and tint" width="840" height="720" loading="lazy" />
+                  <span class="ba-label">Before</span>
+                </div>
+                <div class="ba-plate after">
+                  <img class="ph" src="assets/brow-after.jpg" alt="Brows after wax and tint, the same client" width="615" height="528" loading="lazy" />
+                  <span class="ba-label">After</span>
+                </div>
+              </div>
+              <div class="ba-divider" aria-hidden="true"></div>
+              <div class="ba-handle" aria-hidden="true">&#8249;&#8250;</div>
+            </div>
+            <div class="ba-tools">
+              <label for="baRange">Slide to wipe</label>
+              <input class="ba-range" id="baRange" type="range" min="0" max="100" value="50" aria-label="Slide to wipe between the before and after photos" />
+            </div>
+            <p class="cap">Brow wax and tint. One appointment.</p>
+            <a class="btn" href="https://bombshellhours.as.me">Book Brows</a>
+            <p class="micro" style="margin-top:0.5rem;">A $25 deposit holds your chair.</p>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn" href="https://bombshellhours.as.me">Book Now</a>
+            <p class="micro">A $25 deposit holds your chair.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT III: THE FULL VISIT, espresso -->
+      <section id="offer" class="ground-espresso">
+        <img class="watermark" src="assets/Bombshell_Monogram_White.png" alt="" aria-hidden="true" width="355" height="347" />
+        <div class="wrap">
+          <div class="ribbon on-espresso" data-ribbon aria-hidden="true"><svg viewBox="0 0 200 24" preserveAspectRatio="none"><path pathLength="1" d="M2,15 C45,4 80,22 112,11 C142,1 172,9 198,6" /></svg></div>
+          <p class="eyebrow">The Full Visit</p>
+          <h2 class="act-title">Book the<br /><em>Full Visit.</em></h2>
+          <p class="lede">Everything handled in one chair. No second trip across town.</p>
+          <p style="margin:0 0 0.4rem;"><span class="bookchip on-espresso" data-after="Now booking. A $25 deposit holds your chair.">Now booking December. A $25 deposit holds your chair.</span></p>
+          <div class="cta-row" style="margin:1.4rem 0 0;">
+            <a class="btn on-espresso" href="https://bombshellhours.as.me">Book Now</a>
+          </div>
+
+          <div class="menu-card rv">
+            <div class="menu-line"><span class="what">Full Set, French or Ombré<small>The set everybody screenshots</small></span><b>$65</b></div>
+            <div class="menu-line"><span class="what">Bombshell Spa Pedicure<small>Soak, scrub, and a gel finish that lasts</small></span><b>$80</b></div>
+            <div class="menu-line"><span class="what">Classic Radiance Facial<small>Skin that glows without a filter</small></span><b>$65</b></div>
+            <div class="menu-line"><span class="what">Brow Wax and Tint<small>Shaped and tinted to frame it all</small></span><b class="priced-note">Priced at your visit</b></div>
+            <div class="menu-line"><span class="what">Lash Strip Application<small>The finish that pulls the whole look together</small></span><b>$20</b></div>
+            <div class="menu-total"><span>The Full Visit</span><span>$230</span></div>
+            <div class="ribbon gold" data-ribbon aria-hidden="true"><svg viewBox="0 0 200 24" preserveAspectRatio="none"><path pathLength="1" d="M2,15 C45,4 80,22 112,11 C142,1 172,9 198,6" /></svg></div>
+          </div>
+
+          <div class="promise rv">
+            <p class="big">The Bombshell Promise. If a nail lifts or chips within 7 days of your set, come back and I fix it free. Your set leaves perfect, or it gets made perfect.</p>
+            <p class="sig">Kemira</p>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn on-espresso" href="https://bombshellhours.as.me">Book the Full Visit</a>
+            <p class="micro">A $25 deposit holds your chair.</p>
+          </div>
+
+          <div class="singles rv">
+            <h3>Or book a single service</h3>
+            <div class="menu-line"><span class="what">Signature Gel Manicure</span><b style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.35rem;">$40</b></div>
+            <div class="menu-line"><span class="what">Fills</span><b style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.35rem;">from $40</b></div>
+            <div class="menu-line"><span class="what">Classic Pedicure with Gel</span><b style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.35rem;">$55</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT IV: THE STORY, ivory -->
+      <section id="story" class="ground-ivory">
+        <div class="wrap">
+          <div class="ribbon on-ivory" data-ribbon aria-hidden="true"><svg viewBox="0 0 200 24" preserveAspectRatio="none"><path pathLength="1" d="M2,15 C45,4 80,22 112,11 C142,1 172,9 198,6" /></svg></div>
+          <p class="eyebrow">The Story</p>
+          <div class="scene">
+            <div class="word" aria-hidden="true">PATIENCE</div>
+            <div class="beat">
+              <p class="lead-line">She took her time. She was gentle.</p>
+              <p>I opened Bombshell Hours in 2021 because I could not find the appointment I wanted to book. Nails in one place. Brows in another. Lashes somewhere else. Three waits, three drives, and nobody who knew your name.</p>
+              <blockquote>&ldquo;She took her time. She was gentle.&rdquo;</blockquote>
+              <p class="who">Mary &ldquo;Samantha&rdquo; Roberson, on her first visit</p>
+            </div>
+          </div>
+          <div class="scene">
+            <div class="word" aria-hidden="true">PASSION</div>
+            <div class="beat">
+              <p class="lead-line">So I built the room I was looking for.</p>
+              <p>One chair. Everything handled in one visit. Nobody rushed.</p>
+            </div>
+          </div>
+          <div class="scene">
+            <div class="word" aria-hidden="true">PURPOSE</div>
+            <div class="beat">
+              <p class="lead-line">They are how your appointment runs.</p>
+              <p>I work by three words. Patience. Passion. Purpose. They are not decoration. They are how your appointment runs.</p>
+            </div>
+          </div>
+          <p class="pullquote rv">&ldquo;You&rsquo;re like really pretty.&rdquo;</p>
+          <figure class="plate room on-ivory" style="margin:0 auto;">
+            <a href="#view-salon3"><img class="ph" src="assets/salon-3.jpg" alt="The room Kemira built: marble nail stations against a brick wall" width="1086" height="1448" loading="lazy" /></a>
+          </figure>
+          <p class="signature">&ldquo;Your beauty. Your rules. Your pore decisions.&rdquo;</p>
+          <p class="signature-who">Kemira Venable, licensed manicurist and esthetician</p>
+          <div class="cta-row">
+            <a class="btn" href="https://bombshellhours.as.me">Book Your Chair</a>
+            <p class="micro">A $25 deposit holds your chair.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT V: REVIEWS AND VISIT, espresso -->
+      <div class="ground-espresso">
+        <img class="watermark" src="assets/Bombshell_Monogram_White.png" alt="" aria-hidden="true" width="355" height="347" />
+        <section id="reviews">
+          <div class="wrap">
+            <div class="ribbon on-espresso" data-ribbon aria-hidden="true"><svg viewBox="0 0 200 24" preserveAspectRatio="none"><path pathLength="1" d="M2,15 C45,4 80,22 112,11 C142,1 172,9 198,6" /></svg></div>
+            <p class="eyebrow">Reviews</p>
+            <h2 class="act-title">Henderson<br />Already <em>Decided.</em></h2>
+            <p class="lede">4.8 stars · 56 reviews</p>
+            <div class="review-list">
+              <div class="review rv">
+                <blockquote>&ldquo;I&rsquo;ve had my acrylic nails, pedicures, and Brazilian done with her, and she does excellent work every single time.&rdquo;</blockquote>
+                <p class="who">Loricia Martin</p>
+              </div>
+              <div class="review rv">
+                <blockquote>&ldquo;My place to go when we are in town... the welcoming is great.&rdquo;</blockquote>
+                <p class="who">Verified client review</p>
+              </div>
+            </div>
+            <div class="cta-row">
+              <a class="btn on-espresso" href="https://bombshellhours.as.me">Book Now</a>
+              <p class="micro">A $25 deposit holds your chair.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="faq">
+          <div class="wrap">
+            <p class="eyebrow">Questions</p>
+            <h2 class="act-title" style="font-size:clamp(2.3rem,8.5vw,4.2rem);">Before You <em>Book</em></h2>
+            <div class="faq">
+              <details>
+                <summary>How do I hold my spot?</summary>
+                <p>A $25 deposit holds your appointment. It is nonrefundable, because your chair time is reserved just for you.</p>
+              </details>
+              <details>
+                <summary>Can I come after work?</summary>
+                <p>Yes. After hours appointments run after 7 PM for $40 more.</p>
+              </details>
+              <details>
+                <summary>Can I book a party?</summary>
+                <p>Yes. Private parties run $150 for up to 4 hours. Call <a href="tel:+12528201878">(252) 820-1878</a>.</p>
+              </details>
+              <details>
+                <summary>Do you take walk ins?</summary>
+                <p>Appointments are the sure way in. Call and we will tell you the next open chair.</p>
+              </details>
+              <details>
+                <summary>What if a nail chips?</summary>
+                <p>That is the Bombshell Promise. If a nail lifts or chips within 7 days of your set, come back and Kemira fixes it free. Your set leaves perfect, or it gets made perfect.</p>
+              </details>
+              <details>
+                <summary>Do you do hair?</summary>
+                <p>Not in Kemira&rsquo;s chair. Stylists rent booths in the salon. Ask at your visit and she will point you to the right chair.</p>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <!-- FINALE: the Return, on espresso -->
+        <section id="visit" class="finale">
+          <div class="wrap">
+            <img class="finale-mono" src="assets/Bombshell_Monogram_White.png" alt="Bombshell B monogram with ribbon swash" width="355" height="347" />
+            <p class="wordmark">BOMBSHELL</p>
+            <p class="subline">BEAUTY BAR</p>
+            <p class="closing">Your chair is ready when you are.</p>
+            <div class="cta-row" style="margin-top:1.2rem;">
+              <a class="btn on-espresso" href="https://bombshellhours.as.me">Book Now</a>
+              <p class="micro">A $25 deposit holds your chair.</p>
+            </div>
+            <p class="visit-facts">
+              Tue to Fri 10 AM to 7 PM · Sat 9:30 AM to 4 PM<br />
+              204 S Garnett St, Henderson NC 27536<br />
+              <a href="tel:+12528201878">(252) 820-1878</a> · <a href="https://www.instagram.com/bombshell_hoursllc/">@bombshell_hoursllc</a>
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Full screen viewer on espresso. Without JavaScript every photo is a
+         real link to one of these :target views, chained in grid order. -->
+    <div class="lightbox" id="view-pink" role="dialog" aria-label="Designed set, full screen">
+      <div class="lb-top">
+        <div class="lb-id"><img src="assets/Bombshell_Monogram_White.png" alt="" width="355" height="347" /><div><span class="handle2">@bombshell_hoursllc</span><span class="loc">Henderson, NC</span></div></div>
+        <a class="lb-close" href="#work" aria-label="Close viewer">×</a>
+      </div>
+      <a class="lb-nav prev" href="#view-brows2" aria-label="Previous photo">‹</a>
+      <img class="ph" src="assets/pink-nails.jpg" alt="Pink freestyle acrylic set with rhinestones and animal print tips" />
+      <a class="lb-nav next" href="#view-french" aria-label="Next photo">›</a>
+      <div class="lb-bottom">
+        <p class="cap">Pink French. Designed by hand.</p>
+        <a class="lb-book" href="https://bombshellhours.as.me">Book This Set</a>
+      </div>
+      <div class="dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="lightbox" id="view-french" role="dialog" aria-label="French Tip Fullset, full screen">
+      <div class="lb-top">
+        <div class="lb-id"><img src="assets/Bombshell_Monogram_White.png" alt="" width="355" height="347" /><div><span class="handle2">@bombshell_hoursllc</span><span class="loc">Henderson, NC</span></div></div>
+        <a class="lb-close" href="#work" aria-label="Close viewer">×</a>
+      </div>
+      <a class="lb-nav prev" href="#view-pink" aria-label="Previous photo">‹</a>
+      <img class="ph" src="assets/french-tips.jpg" alt="French tip full set with aqua tips" />
+      <a class="lb-nav next" href="#view-dainty" aria-label="Next photo">›</a>
+      <div class="lb-bottom">
+        <p class="cap">A clean French. Nothing extra.</p>
+        <a class="lb-book" href="https://bombshellhours.as.me">Book This Set</a>
+      </div>
+      <div class="dots" aria-hidden="true"><span></span><span class="on"></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="lightbox" id="view-dainty" role="dialog" aria-label="French set with design, full screen">
+      <div class="lb-top">
+        <div class="lb-id"><img src="assets/Bombshell_Monogram_White.png" alt="" width="355" height="347" /><div><span class="handle2">@bombshell_hoursllc</span><span class="loc">Henderson, NC</span></div></div>
+        <a class="lb-close" href="#work" aria-label="Close viewer">×</a>
+      </div>
+      <a class="lb-nav prev" href="#view-french" aria-label="Previous photo">‹</a>
+      <img class="ph" src="assets/dainty-nails.jpg" alt="French set with yellow polka dot design" />
+      <a class="lb-nav next" href="#view-derma" aria-label="Next photo">›</a>
+      <div class="lb-bottom">
+        <p class="cap">Dainty, with a little play.</p>
+        <a class="lb-book" href="https://bombshellhours.as.me">Book This Set</a>
+      </div>
+      <div class="dots" aria-hidden="true"><span></span><span></span><span class="on"></span><span></span><span></span><span></span></div>
+    </div>
+    <div class="lightbox" id="view-derma" role="dialog" aria-label="Dermaplaning, full screen">
+      <div class="lb-top">
+        <div class="lb-id"><img src="assets/Bombshell_Monogram_White.png" alt="" width="355" height="347" /><div><span class="handle2">@bombshell_hoursllc</span><span class="loc">Henderson, NC</span></div></div>
+        <a class="lb-close" href="#work" aria-label="Close viewer">×</a>
+      </div>
+      <a class="lb-nav prev" href="#view-dainty" aria-label="Previous photo">‹</a>
+      <img class="ph" src="assets/dermaplaning.jpg" alt="Dermaplaning treatment close up showing the new skin boundary" />
+      <a class="lb-nav next" href="#view-brows" aria-label="Next photo">›</a>
+      <div class="lb-bottom">
+        <p class="cap">Dermaplaning. New skin, handled.</p>
+        <a class="lb-book" href="https://bombshellhours.as.me">Book Skin</a>
+      </div>
+      <div class="dots" aria-hidden="true"><span></span><span></span><span></span><span class="on"></span><span></span><span></span></div>
+    </div>
+    <div class="lightbox" id="view-brows" role="dialog" aria-label="Brow wax and tint, full screen">
+      <div class="lb-top">
+        <div class="lb-id"><img src="assets/Bombshell_Monogram_White.png" alt="" width="355" height="347" /><div><span class="handle2">@bombshell_hoursllc</span><span class="loc">Henderson, NC</span></div></div>
+        <a class="lb-close" href="#work" aria-label="Close viewer">×</a>
+      </div>
+      <a class="lb-nav prev" href="#view-derma" aria-label="Previous photo">‹</a>
+      <img class="ph" src="assets/brows.jpg" alt="Brow wax and tint result, client reclined with shaped brows and lashes" />
+      <a class="lb-nav next" href="#view-brows2" aria-label="Next photo">›</a>
+      <div class="lb-bottom">
+        <p class="cap">Brow wax and tint. One appointment.</p>
+        <a class="lb-book" href="https://bombshellhours.as.me">Book Brows</a>
+      </div>
+      <div class="dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span class="on"></span><span></span></div>
+    </div>
+    <div class="lightbox" id="view-brows2" role="dialog" aria-label="Brow wax and tint, second result, full screen">
+      <div class="lb-top">
+        <div class="lb-id"><img src="assets/Bombshell_Monogram_White.png" alt="" width="355" height="347" /><div><span class="handle2">@bombshell_hoursllc</span><span class="loc">Henderson, NC</span></div></div>
+        <a class="lb-close" href="#work" aria-label="Close viewer">×</a>
+      </div>
+      <a class="lb-nav prev" href="#view-brows" aria-label="Previous photo">‹</a>
+      <img class="ph" src="assets/brows2.jpg" alt="Second brow wax and tint result at Bombshell Hours" />
+      <a class="lb-nav next" href="#view-pink" aria-label="Next photo">›</a>
+      <div class="lb-bottom">
+        <p class="cap">Shaped, tinted, finished.</p>
+        <a class="lb-book" href="https://bombshellhours.as.me">Book Brows</a>
+      </div>
+      <div class="dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span class="on"></span></div>
+    </div>
+    <div class="lightbox" id="view-chairs" role="dialog" aria-label="The vanity chairs, full screen">
+      <div class="lb-top">
+        <div class="lb-id"><img src="assets/Bombshell_Monogram_White.png" alt="" width="355" height="347" /><div><span class="handle2">@bombshell_hoursllc</span><span class="loc">Henderson, NC</span></div></div>
+        <a class="lb-close" href="#events" aria-label="Close viewer">×</a>
+      </div>
+      <img class="ph" src="assets/salon-chairs.jpg" alt="Two pink vanity chairs inside Bombshell Hours Beauty Bar" />
+      <div class="lb-bottom">
+        <p class="cap">Two chairs, ready for your party.</p>
+        <a class="lb-book" href="tel:+12528201878">Call to Book</a>
+      </div>
+    </div>
+    <div class="lightbox" id="view-salon3" role="dialog" aria-label="The room Kemira built, full screen">
+      <div class="lb-top">
+        <div class="lb-id"><img src="assets/Bombshell_Monogram_White.png" alt="" width="355" height="347" /><div><span class="handle2">@bombshell_hoursllc</span><span class="loc">Henderson, NC</span></div></div>
+        <a class="lb-close" href="#story" aria-label="Close viewer">×</a>
+      </div>
+      <img class="ph" src="assets/salon-3.jpg" alt="Marble nail stations and brick wall inside Bombshell Hours" />
+      <div class="lb-bottom">
+        <p class="cap">The room Kemira built.</p>
+        <a class="lb-book" href="https://bombshellhours.as.me">Book the Chair</a>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        document.documentElement.classList.add("js");
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ----- Reveal: fade up 12px once as blocks enter ----- */
+        if ("IntersectionObserver" in window && !reduceMotion) {
+          var rvObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("in");
+                rvObserver.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12 });
+          document.querySelectorAll(".rv").forEach(function (el) { rvObserver.observe(el); });
+        } else {
+          document.querySelectorAll(".rv").forEach(function (el) { el.classList.add("in"); });
+        }
+
+        /* ----- Ribbon swash draws in once ----- */
+        var ribbons = document.querySelectorAll("[data-ribbon]");
+        if ("IntersectionObserver" in window && !reduceMotion) {
+          var rbObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("drawn");
+                rbObserver.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.4 });
+          ribbons.forEach(function (el) { rbObserver.observe(el); });
+        } else {
+          ribbons.forEach(function (el) { el.classList.add("drawn"); });
+        }
+
+        /* ----- Sip & Shop countdown; swap once the event ends ----- */
+        var doors = Date.UTC(2026, 11, 5, 19, 30, 0); // Dec 5 2026, 2:30 PM Eastern
+        var swapAt = Date.UTC(2026, 11, 5, 21, 0, 0); // Dec 5 2026, 4:00 PM Eastern
+        var cd = document.getElementById("countdown");
+        var live = document.getElementById("poster-live");
+        var after = document.getElementById("poster-after");
+        var chip = document.getElementById("bubble-chip");
+        var eventsBubble = document.getElementById("bubble-events");
+        var swapped = false;
+        function pad(n) { return (n < 10 ? "0" : "") + n; }
+        function swap() {
+          if (swapped) return;
+          swapped = true;
+          if (live) live.hidden = true;
+          if (after) after.hidden = false;
+          if (chip) chip.textContent = "PARTIES";
+          if (eventsBubble && eventsBubble.parentNode) {
+            eventsBubble.parentNode.appendChild(eventsBubble);
+          }
+        }
+        function tick() {
+          var now = Date.now();
+          if (now >= swapAt) { swap(); return false; }
+          if (cd) {
+            var diff = doors - now;
+            if (diff > 0) {
+              var d = Math.floor(diff / 86400000);
+              var h = Math.floor(diff / 3600000) % 24;
+              var m = Math.floor(diff / 60000) % 60;
+              var s = Math.floor(diff / 1000) % 60;
+              cd.textContent = "Doors open in " + d + (d === 1 ? " day " : " days ") + h + " hrs " + pad(m) + " min " + pad(s) + " sec";
+            } else {
+              cd.textContent = "Happening now, today until 4 PM";
+            }
+          }
+          return true;
+        }
+        if (tick()) {
+          var timer = setInterval(function () { if (!tick()) clearInterval(timer); }, 1000);
+        }
+
+        /* ----- Books open chip rolls past December ----- */
+        if (Date.now() >= Date.UTC(2027, 0, 1, 5, 0, 0)) { // Jan 1 2027 Eastern
+          document.querySelectorAll("[data-after]").forEach(function (el) {
+            el.textContent = el.getAttribute("data-after");
+          });
+        }
+
+        /* ----- Before and after: slider turns the diptych into a wipe ----- */
+        var baBox = document.getElementById("baBox");
+        var baRange = document.getElementById("baRange");
+        if (baBox && baRange) {
+          baRange.addEventListener("input", function () {
+            baBox.classList.add("wiping");
+            baBox.style.setProperty("--pos", baRange.value + "%");
+          });
+        }
+
+        /* ----- Viewer: swipe, arrow keys, Escape, backdrop tap ----- */
+        function currentView() {
+          var id = window.location.hash.slice(1);
+          if (id.indexOf("view-") === 0) return document.getElementById(id);
+          return null;
+        }
+        function go(view, selector) {
+          var link = view.querySelector(selector);
+          if (link) window.location.hash = link.getAttribute("href").slice(1);
+        }
+        document.addEventListener("keydown", function (e) {
+          var v = currentView();
+          if (!v) return;
+          if (e.key === "Escape" || e.key === "Esc") go(v, ".lb-close");
+          else if (e.key === "ArrowRight") go(v, ".lb-nav.next");
+          else if (e.key === "ArrowLeft") go(v, ".lb-nav.prev");
+        });
+        document.querySelectorAll(".lightbox").forEach(function (box) {
+          var startX = null;
+          box.addEventListener("touchstart", function (e) {
+            startX = e.changedTouches[0].clientX;
+          }, { passive: true });
+          box.addEventListener("touchend", function (e) {
+            if (startX === null) return;
+            var dx = e.changedTouches[0].clientX - startX;
+            startX = null;
+            if (dx <= -40) go(box, ".lb-nav.next");
+            else if (dx >= 40) go(box, ".lb-nav.prev");
+          }, { passive: true });
+          box.addEventListener("click", function (e) {
+            if (e.target === box) go(box, ".lb-close");
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
